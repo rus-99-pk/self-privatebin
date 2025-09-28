@@ -1,0 +1,21 @@
+{
+    debug
+    on_demand_tls {
+        ask http://localhost:2019/ask
+    }
+}
+http://localhost:2019 {
+    respond /ask 200
+}
+
+https:// {
+    tls internal {
+        on_demand
+    }
+
+    reverse_proxy privatebin:8080
+
+    basic_auth {
+        <username> <password>
+    }
+}

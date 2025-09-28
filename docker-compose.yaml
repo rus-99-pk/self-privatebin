@@ -1,0 +1,24 @@
+services:
+  privatebin:
+    image: privatebin/nginx-fpm-alpine
+    restart: always
+    user: "${UID}:${GID}"
+    networks:
+      - default
+    volumes:
+      - ./privatebin-data:/srv/data
+
+  caddy:
+    image: caddy:2
+    restart: always
+    ports:
+      - "8080:80"
+      - "8443:443"
+    networks:
+      - default
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - caddy_data:/data
+
+volumes:
+  caddy_data:
